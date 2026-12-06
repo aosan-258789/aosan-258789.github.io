@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>あおいろ | 青三角錐</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <canvas id="tetraLogo" class="tetra-logo" data-tetra-hover data-tetra-size="40" width="40" height="40" aria-hidden="true"></canvas>
+        <h1>あおいろ</h1>
+      </a>
+      <nav>
+        <a href="#topic">Topics</a>
+        <a href="games.html">Games</a>
+        <a href="artworks.html">Art</a>
+        <a href="others.html">Others</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-wrap hero-with-image">
+    <img id="heroBg" alt="" class="hero-bg" aria-hidden="true">
+    <div class="hero">
+      <p class="hero-eyebrow">青三角錐の創作アーカイブ</p>
+      <h2>あおいろ</h2>
+    </div>
+    <div class="waves" aria-hidden="true">
+      <svg class="wave wave-1" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0,50 C150,100 350,0 600,50 C850,100 1050,0 1200,50 L1200,100 L0,100 Z" fill="#a9c1ff"/>
+      </svg>
+      <svg class="wave wave-2" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0,60 C200,10 400,100 600,60 C800,10 1000,100 1200,60 L1200,100 L0,100 Z" fill="#eef5fc"/>
+      </svg>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Games -->
+    <section id="games">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h3>Games</h3>
+        </div>
+        <a href="games.html" class="more-link">もっと見る</a>
+      </div>
+      <div class="grid" id="gamesGrid"></div>
+    </section>
+
+    <!-- Art -->
+    <section id="art">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h3>Art</h3>
+        </div>
+        <a href="artworks.html" class="more-link">もっと見る</a>
+      </div>
+      <div class="art-grid" id="artGrid"></div>
+    </section>
+    
+    <!-- Topics -->
+    <section id="topic">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h3>Topics</h3>
+        </div>
+      </div>
+      <div class="panel">
+        <ul class="topic-list">
+          <li class="topic-item">
+            <time class="topic-date">2026.12.04</time>
+            <span class="topic-text">サイト「あおいろ」を公開・デザインをリニューアルしました。</span>
+          </li>
+          <li class="topic-item">
+            <time class="topic-date">2026.12.04</time>
+            <span class="topic-text">Games / Art の専用ページを追加しました。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- About --
+    <section id="about" class="about-editorial">
+      <div class="about-side">
+        <svg class="about-ribbon" viewBox="0 0 120 18" aria-hidden="true">
+          <path d="M2,10 C32,2 64,17 118,7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="about-en">About AOIRO</span>
+        <h3 class="about-vertical-title">「あおいろ」ってなに？</h3>
+        <svg class="about-ribbon about-ribbon-bottom" viewBox="0 0 120 18" aria-hidden="true">
+          <path d="M2,8 C40,17 78,2 118,10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="about-main">
+        <svg class="about-watermark" viewBox="0 0 240 220" aria-hidden="true">
+          <polygon points="120,16 226,200 14,200" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="miter"/>
+          <polygon points="48,92 192,162 104,208" fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="miter" opacity="0.55"/>
+        </svg>
+
+        <div class="about-lead-head">
+          <span class="about-num">01</span>
+          <h4 class="about-headline">ゲームとイラストの創作アーカイブ</h4>
+        </div>
+
+        <p class="about-text">
+          <strong>青三角錐</strong>のホームページ「あおいろ」へようこそ。<br>
+          オリジナルゲームやイラストを中心に、これまでに制作した作品をまとめています。
+        </p>
+
+        <div class="about-showcase">
+          <a href="games.html" class="about-card">
+            <div class="about-card-thumb">
+              <img src="images/rousoku.png" alt="Games" loading="lazy">
+            </div>
+            <div class="about-card-meta">
+              <span class="about-card-name">Games</span>
+              <span class="about-pill">ブラウザで遊べる</span>
+            </div>
+          </a>
+
+          <a href="artworks.html" class="about-card">
+            <div class="about-card-thumb">
+              <img src="images/art/無題541_20250831013218.png" alt="Art" loading="lazy">
+            </div>
+            <div class="about-card-meta">
+              <span class="about-card-name">Art</span>
+              <span class="about-pill about-pill-teal">イラスト・ドット絵</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Contact -->
+    <section id="contact" class="links-bar">
+      <h2 class="links-bar-title">Contact</h2>
+      <div class="social-icon-links">
+        <a href="https://x.com/Blue_258789" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 15.5 4.5 4.5" />
+            <path d="M4 20 16 4h4L8 20z" />
+            <path d="m4.5 4.5 4 4" />
+          </svg>
+        </a>
+        <a href="https://plicy.net/User/38032" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="PLiCy" title="PLiCy">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 10.5C6 6 14.5 3 19.8 4.2c3 .8 2.2 6.3-3.8 9-2 .9-2.5 2.4-2.5 5h2" />
+            <path d="M5.8 8.8c-.3 5.7 1.2 10.2 4.7 12.2" />
+            <path d="M11.4 7.8l-.6 1.4" />
+            <path d="M14.6 7.8l-.6 1.4" />
+            <path d="M10.2 11.4q1.9 1.4 3.8 0" />
+          </svg>
+        </a>
+        
+      </div>
+    </section>
+
+    <!-- introduction -->
+    <div class="intro-link-wrap">
+      <a href="introduction.html" class="intro-link" id="intro-link" aria-label="制作者について">
+        <canvas class="tetra-sprite-hover" data-tetra-hover data-tetra-size="48" width="48" height="48" aria-hidden="true"></canvas>
+      </a>
+    </div>
+
+  </main>
+
+  <nav class="site-sitemap" id="siteSitemap" aria-label="サイトマップ"></nav>
+
+  <footer>
+    <img src="images/footer-city.png" alt="" class="footer-city" aria-hidden="true">
+    <span class="footer-copy">© 2026 青三角錐</span>
+  </footer>
+
+  <!-- 拡大モーダル -->
+  <div class="modal" id="artModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="閉じる">×</button>
+      <button class="modal-nav modal-prev" id="modalPrev" aria-label="前の作品">‹</button>
+      <button class="modal-nav modal-next" id="modalNext" aria-label="次の作品">›</button>
+      <img src="" alt="" class="modal-image" id="modalImage">
+      <div class="modal-placeholder" id="modalPlaceholder">ART IMAGE</div>
+      <h4 class="modal-title" id="modalTitle"></h4>
+      <p class="modal-desc" id="modalDesc"></p>
+      <p class="modal-counter" id="modalCounter"></p>
+    </div>
+  </div>
+
+  <script src="works-data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    const heroBg = document.getElementById('heroBg');
+    const heroList = typeof heroImages !== 'undefined' && heroImages.length > 0
+      ? heroImages
+      : (typeof artworks !== 'undefined' ? artworks : []);
+    const heroCandidates = heroList
+      .map((item) => (typeof item === 'string' ? item : item?.file))
+      .filter(Boolean);
+    if (heroBg && heroCandidates.length > 0) {
+      const picked = heroCandidates[Math.floor(Math.random() * heroCandidates.length)];
+      heroBg.src = picked;
+      heroBg.classList.toggle('hero-bg--830', /(^|\/)無題830\.png$/i.test(picked));
+      heroBg.classList.toggle('hero-bg--562', /(^|\/)無題562\.png$/i.test(picked));
+    }
+
+    renderGames(document.getElementById('gamesGrid'), games.slice(0, 2));
+    renderArtworks(document.getElementById('artGrid'), artworks.slice(0, 8), 0, artworks);
+  </script>
+
+</body>
+</html>

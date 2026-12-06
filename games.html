@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games | あおいろ</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bubbles" aria-hidden="true">
+    <span class="bubble"></span><span class="bubble"></span>
+    <span class="bubble"></span><span class="bubble"></span>
+    <span class="bubble"></span><span class="bubble"></span>
+    <span class="bubble"></span><span class="bubble"></span>
+    <span class="bubble"></span>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <canvas id="tetraLogo" class="tetra-logo" data-tetra-hover data-tetra-size="40" width="40" height="40" aria-hidden="true"></canvas>
+        <h1>あおいろ</h1>
+      </a>
+      <nav>
+        <a href="index.html#topic">Topics</a>
+        <a href="games.html" class="is-active">Games</a>
+        <a href="artworks.html">Art</a>
+        <a href="others.html">Others</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <div class="hero hero-compact">
+      <h2>Games</h2>
+    </div>
+    <div class="waves" aria-hidden="true">
+      <svg class="wave wave-1" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0,50 C150,100 350,0 600,50 C850,100 1050,0 1200,50 L1200,100 L0,100 Z" fill="#a9c1ff"/>
+      </svg>
+      <svg class="wave wave-2" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0,60 C200,10 400,100 600,60 C800,10 1000,100 1200,60 L1200,100 L0,100 Z" fill="#eef5fc"/>
+      </svg>
+    </div>
+  </div>
+
+  <main>
+    <section>
+      <div class="section-head">
+        
+        <a href="index.html" class="more-link">← ホームへ戻る</a>
+      </div>
+      <div class="grid" id="gamesGrid"></div>
+    </section>
+  </main>
+
+  <nav class="site-sitemap" id="siteSitemap" aria-label="サイトマップ"></nav>
+
+  <footer>
+    <img src="images/footer-city.png" alt="" class="footer-city" aria-hidden="true">
+    <span class="footer-copy">© 2026 青三角錐</span>
+  </footer>
+
+  <script src="works-data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    renderGames(document.getElementById('gamesGrid'), games);
+  </script>
+
+</body>
+</html>

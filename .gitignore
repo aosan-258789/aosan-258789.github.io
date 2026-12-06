@@ -1,0 +1,14 @@
+# 未使用・テスト用ファイル
+pandora.html
+sprite-preview.html
+topics.html
+青三角錐くるくる.py
+images/game1.png
+images/tetra-spin.gif
+images/art_real/
+
+# OS / エディタ設定
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

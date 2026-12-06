@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art | 青三角錐</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <canvas id="tetraLogo" class="tetra-logo" data-tetra-hover data-tetra-size="40" width="40" height="40" aria-hidden="true"></canvas>
+        <h1>あおいろ</h1>
+      </a>
+      <nav>
+        <a href="index.html#topic">Topics</a>
+        <a href="games.html">Games</a>
+        <a href="artworks.html" class="is-active">Art</a>
+        <a href="others.html">Others</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <div class="hero hero-compact">
+      <h2>Art</h2>
+    </div>
+    <div class="waves" aria-hidden="true">
+      <svg class="wave wave-1" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0,50 C150,100 350,0 600,50 C850,100 1050,0 1200,50 L1200,100 L0,100 Z" fill="#a9c1ff"/>
+      </svg>
+      <svg class="wave wave-2" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0,60 C200,10 400,100 600,60 C800,10 1000,100 1200,60 L1200,100 L0,100 Z" fill="#eef5fc"/>
+      </svg>
+    </div>
+    
+  </div>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <a href="index.html" class="more-link">← ホームへ戻る</a>
+      </div>
+      <div class="art-grid" id="artGrid"></div>
+
+      <!-- ページ番号（1ページあたり100枚） -->
+      <div class="pagination" id="artPagination" aria-label="ページ切り替え"></div>
+
+      <div class="back-to-top-wrap">
+        <button type="button" class="back-to-top-link" id="backToTop">
+          <span>↑ トップへ戻る</span>
+          <canvas class="tetra-sprite-hover" data-tetra-hover width="36" height="36" aria-hidden="true"></canvas>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="site-sitemap" id="siteSitemap" aria-label="サイトマップ"></nav>
+
+  <footer>
+    <img src="images/footer-city.png" alt="" class="footer-city" aria-hidden="true">
+    <span class="footer-copy">© 2026 青三角錐</span>
+  </footer>
+
+  <!-- 拡大モーダル -->
+  <div class="modal" id="artModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="閉じる">×</button>
+      <button class="modal-nav modal-prev" id="modalPrev" aria-label="前の作品">‹</button>
+      <button class="modal-nav modal-next" id="modalNext" aria-label="次の作品">›</button>
+      <img src="" alt="" class="modal-image" id="modalImage">
+      <div class="modal-placeholder" id="modalPlaceholder">ART IMAGE</div>
+      <h4 class="modal-title" id="modalTitle"></h4>
+      <p class="modal-desc" id="modalDesc"></p>
+    </div>
+  </div>
+
+  <script src="works-data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    initArtworksGallery({
+      gridId: 'artGrid',
+      paginationId: 'artPagination',
+      infoId: 'artPageInfo',
+      countId: 'artCount',
+      perPage: 75
+    });
+  </script>
+
+</body>
+</html>
