@@ -369,7 +369,7 @@ function initArtworksGallery({ gridId, paginationId, infoId, countId, perPage = 
 /* ========================================
    回転する青い正三角錐スプライト（images/tetra-sprite.png を使用）
    ======================================== */
-function initTetraSprite(canvas, { size = 40, fps = 10, hoverTarget = null } = {}) {
+function initTetraSprite(canvas, { size = 40, fps = 10, hoverTarget = null, alwaysSpinMedia = null } = {}) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
@@ -429,16 +429,34 @@ function initTetraSprite(canvas, { size = 40, fps = 10, hoverTarget = null } = {
       }
     }
 
+    const shouldAlwaysSpin = () => Boolean(alwaysSpinMedia && alwaysSpinMedia.matches) || !hoverTarget;
+
+    function syncSpinMode() {
+      if (shouldAlwaysSpin()) {
+        start();
+      } else if (!hoverTarget.matches(':hover, :focus-within')) {
+        stop();
+      }
+    }
+
     drawFrame();
 
     if (hoverTarget) {
       hoverTarget.addEventListener('mouseenter', start);
-      hoverTarget.addEventListener('mouseleave', stop);
+      hoverTarget.addEventListener('mouseleave', () => {
+        if (!shouldAlwaysSpin()) stop();
+      });
       hoverTarget.addEventListener('focusin', start);
-      hoverTarget.addEventListener('focusout', stop);
-    } else {
-      start();
+      hoverTarget.addEventListener('focusout', () => {
+        if (!shouldAlwaysSpin()) stop();
+      });
     }
+
+    if (alwaysSpinMedia) {
+      alwaysSpinMedia.addEventListener('change', syncSpinMode);
+    }
+
+    syncSpinMode();
   };
   img.src = 'images/tetra-sprite.png';
 }
@@ -450,7 +468,9 @@ document.querySelectorAll('[data-tetra-hover]').forEach((el) => {
   }
   const cssSize = parseFloat(window.getComputedStyle(el).width);
   const size = attrSize > 0 ? attrSize : (Number.isFinite(cssSize) && cssSize > 0 ? cssSize : 36);
-  initTetraSprite(el, { size, fps: 10, hoverTarget: el.closest('a, button') || el });
+  const isHeaderTetra = Boolean(el.closest('header'));
+  const alwaysSpinMedia = isHeaderTetra ? window.matchMedia('(max-width: 680px)') : null;
+  initTetraSprite(el, { size, fps: 10, hoverTarget: el.closest('a, button') || el, alwaysSpinMedia });
 });
 
 document.getElementById('backToTop')?.addEventListener('click', () => {
