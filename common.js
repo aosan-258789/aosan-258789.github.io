@@ -71,7 +71,7 @@ function renderTopics(container, list) {
         <p class="topic-card-title">${title}</p>
         <div class="topic-card-foot">
           <time class="topic-card-date">${date}</time>
-          <span class="topic-card-arrow" aria-hidden="true">›</span>
+          <span class="topic-card-arrow" aria-hidden="true"></span>
         </div>
       </div>
     `;

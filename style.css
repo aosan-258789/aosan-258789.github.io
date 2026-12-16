@@ -829,6 +829,18 @@ section:last-child {
   color: var(--text-primary);
 }
 
+.topic-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(108, 184, 255, 0.45);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.topic-link:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}
+
 /* Topicsページ：3列サムネイルカード一覧 */
 .topics-grid {
   display: grid;
@@ -883,14 +895,13 @@ section:last-child {
   width: 112px;
   text-align: center;
   transform: rotate(-45deg);
-  background: #e03131;
+  background: #4331e0;
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   line-height: 1.4;
   padding: 2px 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   pointer-events: none;
 }
 
@@ -923,22 +934,16 @@ section:last-child {
 }
 
 .topic-card-arrow {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #e03131;
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1;
-  padding-bottom: 1px;
-  transition: transform 0.2s ease;
+  display: inline-block;
+  width: 12px;
+  height: 14px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .topic-card-link:hover .topic-card-arrow {
+  background: var(--accent-hover);
   transform: translateX(2px);
 }
 
