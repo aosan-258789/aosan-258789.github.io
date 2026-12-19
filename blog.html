@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | あおいろ</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261219d">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <canvas id="tetraLogo" class="tetra-logo" data-tetra-hover data-tetra-size="40" width="40" height="40" aria-hidden="true"></canvas>
+        <h1>あおいろ</h1>
+      </a>
+      <nav>
+        <a href="index.html#topic">Topics</a>
+        <a href="games.html">Games</a>
+        <a href="artworks.html">Art</a>
+        <a href="blog.html" class="is-active">Blog</a>
+        <a href="others.html">Others</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <div class="hero hero-compact">
+      <h2>Blog</h2>
+    </div>
+    <div class="waves" aria-hidden="true">
+      <svg class="wave wave-1" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0,50 C150,100 350,0 600,50 C850,100 1050,0 1200,50 L1200,100 L0,100 Z" fill="#a9c1ff"/>
+      </svg>
+      <svg class="wave wave-2" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0,60 C200,10 400,100 600,60 C800,10 1000,100 1200,60 L1200,100 L0,100 Z" fill="#eef5fc"/>
+      </svg>
+    </div>
+  </div>
+
+  <main class="blog-main-wrap" id="blogMainWrap">
+    <div class="blog-top-bar">
+      <div class="blog-top-links">
+        <a href="index.html" class="blog-text-link">← ホーム</a>
+        <span class="blog-sep">/</span>
+        <a href="artworks.html" class="blog-text-link">Art一覧</a>
+      </div>
+      <div class="blog-view-switch" role="group" aria-label="表示切り替え">
+        <button type="button" class="blog-view-btn is-active" id="blogViewFullBtn" data-blog-view="full" aria-pressed="true">記事表示</button>
+        <button type="button" class="blog-view-btn" id="blogViewPreviewBtn" data-blog-view="preview" aria-pressed="false">プレビュー表示</button>
+      </div>
+    </div>
+
+    <div class="blog-classic-layout">
+      <div class="blog-classic-entries">
+        <div class="blog-status-line" id="blogStatusBar" hidden>
+          <span id="blogStatusText"></span>
+          <a href="#" class="blog-text-link" id="blogResetBtn">[すべて表示]</a>
+        </div>
+
+        <div id="blogFeed" class="blog-classic-feed"></div>
+
+        <nav class="blog-classic-pager" id="blogPagination" aria-label="ページ切り替え"></nav>
+      </div>
+
+      <aside class="blog-classic-sidebar" aria-label="カテゴリ・アーカイブ">
+        <section class="blog-side-block">
+          <h3 class="blog-side-heading">カテゴリ</h3>
+          <ul class="blog-side-list" id="blogCategoryList"></ul>
+        </section>
+
+        <section class="blog-side-block">
+          <h3 class="blog-side-heading">過去ログ</h3>
+          <ul class="blog-side-list" id="blogMonthList"></ul>
+        </section>
+
+        <section class="blog-side-block">
+          <h3 class="blog-side-heading">最近の投稿</h3>
+          <ul class="blog-side-list blog-side-recent" id="blogRecentList"></ul>
+        </section>
+      </aside>
+    </div>
+
+    <div class="back-to-top-wrap">
+      <button type="button" class="back-to-top-link" id="backToTop">
+        <span>↑ トップへ戻る</span>
+        <canvas class="tetra-sprite-hover" data-tetra-hover width="36" height="36" aria-hidden="true"></canvas>
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    <img src="images/footer-city.png" alt="" class="footer-city" aria-hidden="true">
+    <span class="footer-copy">© 2026 青三角錐</span>
+  </footer>
+
+  <!-- 拡大モーダル -->
+  <div class="modal" id="artModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="閉じる">×</button>
+      <img src="" alt="" class="modal-image" id="modalImage">
+      <div class="modal-placeholder" id="modalPlaceholder" hidden>ART IMAGE</div>
+    </div>
+  </div>
+
+  <script src="blog-data.js"></script>
+  <script src="common.js"></script>
+  <script src="blog.js?v=20261219d"></script>
+
+</body>
+</html>

@@ -80,56 +80,41 @@ function renderTopics(container, list) {
 }
 
 /* ========================================
-   モーダル管理（前後ナビ・キーボード操作対応）
+   モーダル管理（画面いっぱい単体拡大・クリック／Escで閉じる）
    ======================================== */
 const artModalController = (() => {
   const modal = document.getElementById('artModal');
-  if (!modal) return { open: () => {} };
+  if (!modal) return { open: () => {}, close: () => {} };
 
+  const modalContent = modal.querySelector('.modal-content');
   const modalClose = document.getElementById('modalClose');
-  const modalPrev = document.getElementById('modalPrev');
-  const modalNext = document.getElementById('modalNext');
   const modalImage = document.getElementById('modalImage');
   const modalPlaceholder = document.getElementById('modalPlaceholder');
-  const modalTitle = document.getElementById('modalTitle');
   const modalDesc = document.getElementById('modalDesc');
-  const modalCounter = document.getElementById('modalCounter');
 
-  let currentList = [];
-  let currentIndex = 0;
-
-  function showCurrent() {
-    const item = currentList[currentIndex];
+  function open(list, index = 0) {
+    const item = Array.isArray(list) ? list[index] : list;
     if (!item) return;
 
     if (item.file) {
       modalImage.src = item.file;
       modalImage.alt = item.title || '';
       modalImage.style.display = 'block';
-      modalPlaceholder.style.display = 'none';
+      if (modalPlaceholder) modalPlaceholder.hidden = true;
     } else {
       modalImage.style.display = 'none';
-      modalPlaceholder.textContent = `ART IMAGE ${currentIndex + 1}`;
-      modalPlaceholder.style.display = 'flex';
+      if (modalPlaceholder) {
+        modalPlaceholder.textContent = `ART IMAGE ${index + 1}`;
+        modalPlaceholder.hidden = false;
+      }
     }
 
-    if (modalTitle) {
-      modalTitle.textContent = '';
-      modalTitle.style.display = 'none';
+    if (modalDesc) {
+      const descText = (item.desc || '').replace(/\./g, '/').trim();
+      modalDesc.textContent = descText;
+      modalDesc.hidden = !descText;
     }
-    modalDesc.textContent = (item.desc || '').replace(/\./g, '/');
 
-    if (modalCounter) {
-      modalCounter.textContent = `${currentIndex + 1} / ${currentList.length}`;
-    }
-    if (modalPrev) modalPrev.disabled = currentIndex <= 0;
-    if (modalNext) modalNext.disabled = currentIndex >= currentList.length - 1;
-  }
-
-  function open(list, index) {
-    currentList = list;
-    currentIndex = index;
-    showCurrent();
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
   }
@@ -139,25 +124,15 @@ const artModalController = (() => {
     modal.setAttribute('aria-hidden', 'true');
   }
 
-  function step(delta) {
-    const next = currentIndex + delta;
-    if (next >= 0 && next < currentList.length) {
-      currentIndex = next;
-      showCurrent();
-    }
-  }
-
   modalClose?.addEventListener('click', close);
-  modalPrev?.addEventListener('click', () => step(-1));
-  modalNext?.addEventListener('click', () => step(1));
   modal.addEventListener('click', (e) => {
-    if (e.target === modal) close();
+    if (e.target === modal || e.target === modalContent || e.target === modalImage) {
+      close();
+    }
   });
   document.addEventListener('keydown', (e) => {
     if (!modal.classList.contains('is-open')) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') step(-1);
-    if (e.key === 'ArrowRight') step(1);
   });
 
   return { open, close };
@@ -515,6 +490,7 @@ document.getElementById('backToTop')?.addEventListener('click', () => {
         title: 'Art',
         links: [
           { label: 'イラスト一覧', href: 'artworks.html' },
+          { label: '絵置き場・日記 (Blog)', href: 'blog.html' },
         ],
       },
       {

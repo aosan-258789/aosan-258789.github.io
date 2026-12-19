@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261217">
+  <link rel="stylesheet" href="style.css?v=20261217d">
 </head>
 <body>
 
@@ -24,6 +24,7 @@
         <a href="#topic">Topics</a>
         <a href="games.html">Games</a>
         <a href="artworks.html">Art</a>
+        <a href="blog.html">Blog</a>
         <a href="others.html">Others</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -48,6 +49,32 @@
 
   <main>
 
+    <!-- Topics -->
+    <section id="topic">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h3>Topics</h3>
+        </div>
+      </div>
+      <div class="panel">
+        <ul class="topic-list">
+          <li class="topic-item">
+            <time class="topic-date">2026.12.17</time>
+            <span class="topic-text"><a href="https://www.youtube.com/live/_xi0m3WExcI?si=NbY_efYct7PLp7gV" class="topic-link" target="_blank" rel="noopener noreferrer">(終了)12/18 20:00からYouTubeでライブ配信を行います</a></span>
+          </li>
+          <li class="topic-item">
+            <time class="topic-date">2026.12.09</time>
+            <span class="topic-text"><a href="https://www.youtube.com/live/c4lS3k1ndFI?si=waT6Fn-n-E0k71GQ" class="topic-link" target="_blank" rel="noopener noreferrer">(終了)12/11 20:00からYouTubeでライブ配信を行います</a></span>
+                    
+          </li>
+          <li class="topic-item">
+            <time class="topic-date">2026.12.07</time>
+            <span class="topic-text">サイト「あおいろ」を公開しました。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Games -->
     <section id="games">
       <div class="section-head">
@@ -68,32 +95,6 @@
         <a href="artworks.html" class="more-link">もっと見る</a>
       </div>
       <div class="art-grid" id="artGrid"></div>
-    </section>
-    
-    <!-- Topics -->
-    <section id="topic">
-      <div class="section-head">
-        <div class="section-title-group">
-          <h3>Topics</h3>
-        </div>
-      </div>
-      <div class="panel">
-        <ul class="topic-list">
-          <li class="topic-item">
-            <time class="topic-date">2026.12.17</time>
-            <span class="topic-text"><a href="https://www.youtube.com/live/_xi0m3WExcI?si=NbY_efYct7PLp7gV" class="topic-link" target="_blank" rel="noopener noreferrer">12/18 20:00からYouTubeでライブ配信を行います</a></span>
-          </li>
-          <li class="topic-item">
-            <time class="topic-date">2026.12.09</time>
-            <span class="topic-text"><a href="https://www.youtube.com/live/c4lS3k1ndFI?si=waT6Fn-n-E0k71GQ" class="topic-link" target="_blank" rel="noopener noreferrer">(終了)12/11 20:00からYouTubeでライブ配信を行います</a></span>
-                    
-          </li>
-          <li class="topic-item">
-            <time class="topic-date">2026.12.07</time>
-            <span class="topic-text">サイト「あおいろ」を公開しました。</span>
-          </li>
-        </ul>
-      </div>
     </section>
 
     <!-- About --
@@ -194,13 +195,9 @@
   <div class="modal" id="artModal" aria-hidden="true">
     <div class="modal-content">
       <button class="modal-close" id="modalClose" aria-label="閉じる">×</button>
-      <button class="modal-nav modal-prev" id="modalPrev" aria-label="前の作品">‹</button>
-      <button class="modal-nav modal-next" id="modalNext" aria-label="次の作品">›</button>
       <img src="" alt="" class="modal-image" id="modalImage">
-      <div class="modal-placeholder" id="modalPlaceholder">ART IMAGE</div>
-      <h4 class="modal-title" id="modalTitle"></h4>
-      <p class="modal-desc" id="modalDesc"></p>
-      <p class="modal-counter" id="modalCounter"></p>
+      <div class="modal-placeholder" id="modalPlaceholder" hidden>ART IMAGE</div>
+      <p class="modal-desc" id="modalDesc" hidden></p>
     </div>
   </div>
 
